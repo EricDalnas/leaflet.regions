@@ -2,9 +2,13 @@
 
 A generic Leaflet plugin for rendering GeoJSON regions and binding keyed data.
 
+[![Leaflet 1.x | 2.0 beta](https://img.shields.io/badge/Leaflet-1.x%20%7C%202.0%20beta-green)](https://leafletjs.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+
 ## Live Demo
 
-[View the interactive demo](https://ericdalnas.github.io/leaflet.regions/demo/index.html)
+- [Leaflet 1.x demo](https://ericdalnas.github.io/leaflet.regions/demo/index.html)
+- [Leaflet 2.0 demo](https://ericdalnas.github.io/leaflet.regions/demo/leaflet2.html)
 
 ## Browser usage
 
@@ -12,6 +16,20 @@ A generic Leaflet plugin for rendering GeoJSON regions and binding keyed data.
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="./src/leaflet.regions.js"></script>
+```
+
+### Leaflet 2.0
+
+Leaflet 2 is an ES module, so use its global build (`leaflet-global.js`) to keep a global `L`. The plugin works with both versions; on 2.0 use `new` instead of the removed factory functions.
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/leaflet@2.0.0-beta.6/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@2.0.0-beta.6/dist/leaflet-global.js"></script>
+<script src="./src/leaflet.regions.js"></script>
+<script>
+  const map = new L.Map('map').setView([0, 0], 2);
+  new L.RegionsLayer({ geoJsonUrl: 'regions.geojson' }).addTo(map);
+</script>
 ```
 
 ```js
